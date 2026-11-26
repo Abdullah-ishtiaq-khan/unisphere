@@ -33,7 +33,39 @@
       <p>Find or create a group for your course.</p>
     </section>
 
-    <!-- Page content goes here -->
+    <section class="content-wrap">
+      <form id="groupForm" class="glass panel" novalidate>
+        <h2>Create a study group</h2>
+        <input type="text" id="groupName" placeholder="Group name">
+        <select id="groupCourse">
+          <option value="">Choose a course...</option>
+          <option>Programming</option>
+          <option>Data Structures</option>
+          <option>Databases</option>
+          <option>Calculus</option>
+          <option>Physics</option>
+          <option>Artificial Intelligence</option>
+          <option>Web Programming</option>
+          <option>Statistics</option>
+          <option value="other">Other</option>
+        </select>
+        <input type="text" id="otherCourse" placeholder="Type your course name" hidden>
+        <select id="groupTime">
+          <option value="">Choose a study time...</option>
+          <option>Weekday mornings</option>
+          <option>Weekday evenings</option>
+          <option>Weekends</option>
+        </select>
+        <input type="number" id="groupMax" placeholder="Maximum members (2 to 10)" min="2" max="10">
+        <textarea id="groupGoal" rows="2" placeholder="What is the goal of the group?"></textarea>
+        <small class="error" id="groupError"></small>
+        <button class="btn btn-primary" type="submit">Create group (+20 XP)</button>
+      </form>
+      <p id="groupMsg" class="muted-text"></p>
+
+      <input type="text" id="groupSearch" class="search-input" placeholder="Search groups by name or course...">
+      <div id="groupList" class="group-grid"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -41,5 +73,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/groups.js"></script>
 </body>
 </html>

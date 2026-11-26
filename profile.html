@@ -33,7 +33,82 @@
       <p>Your points, badges and activity.</p>
     </section>
 
-    <!-- Page content goes here -->
+    <section class="profile-wrap">
+      <!-- Sign-up form -->
+      <form id="signupForm" class="glass form-card" novalidate>
+        <h2>Create your profile</h2>
+
+        <label>Full name
+          <input type="text" id="name" placeholder="Your name">
+          <small class="error" id="nameError"></small>
+        </label>
+
+        <label>University email
+          <input type="email" id="email" placeholder="name@university.ac.ae">
+          <small class="error" id="emailError"></small>
+        </label>
+
+        <label>Password
+          <input type="password" id="password" placeholder="At least 6 characters and a number">
+          <small class="error" id="passwordError"></small>
+        </label>
+
+        <label>University
+          <select id="university">
+            <option value="">Choose...</option>
+            <option>University of Sharjah</option>
+            <option>UAEU</option>
+            <option>AUS</option>
+            <option>Other</option>
+          </select>
+          <small class="error" id="universityError"></small>
+        </label>
+
+        <label>Major
+          <select id="major">
+            <option value="">Choose...</option>
+            <option>Computer Science</option>
+            <option>Engineering</option>
+            <option>Business</option>
+            <option>Medicine</option>
+            <option>Other</option>
+          </select>
+          <small class="error" id="majorError"></small>
+        </label>
+
+        <label>Academic year
+          <select id="year">
+            <option value="">Choose...</option>
+            <option>Freshman</option>
+            <option>Sophomore</option>
+            <option>Junior</option>
+            <option>Senior</option>
+          </select>
+          <small class="error" id="yearError"></small>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Join UniSphere</button>
+      </form>
+
+      <!-- Dashboard (shown after sign-up) -->
+      <div id="dashboard" class="glass form-card" hidden>
+        <h2>Welcome, <span id="userName"></span></h2>
+        <p id="userInfo" class="muted-text"></p>
+
+        <div class="level-row">
+          <strong>Level <span id="level">1</span></strong>
+          <span><span id="xp">0</span> XP</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+
+        <button id="addXp" class="btn btn-glass" type="button">Complete a study session (+20 XP)</button>
+
+        <h3>Badges</h3>
+        <div id="badges" class="badges"></div>
+
+        <button id="logout" class="btn btn-glass" type="button">Log out</button>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -41,5 +116,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
 </body>
 </html>

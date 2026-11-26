@@ -34,6 +34,30 @@
     </section>
 
     <!-- Page content goes here -->
+    <section class="content-wrap">
+      <form id="askForm" class="glass panel" novalidate>
+        <h2>Ask a question</h2>
+        <select id="topic">
+          <option>Programming</option>
+          <option>Mathematics</option>
+          <option>Databases</option>
+          <option>Freshman Advice</option>
+          <option>Other</option>
+        </select>
+        <textarea id="questionText" rows="3" placeholder="What do you need help with?"></textarea>
+        <small class="error" id="askError"></small>
+        <button class="btn btn-primary" type="submit">Ask (+10 XP)</button>
+      </form>
+      <p id="askMsg" class="muted-text"></p>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="open">Open</button>
+        <button class="filter-btn" data-filter="solved">Solved</button>
+      </div>
+
+      <div id="questions"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -41,5 +65,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/ask.js"></script>
 </body>
 </html>

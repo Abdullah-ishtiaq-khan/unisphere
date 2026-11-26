@@ -34,6 +34,23 @@
     </section>
 
     <!-- Page content goes here -->
+     <section class="content-wrap">
+      <h2 class="section-title">Choose your community</h2>
+      <div id="communityList" class="community-grid"></div>
+
+      <div id="communityView" class="glass panel" hidden>
+        <h2 id="communityTitle"></h2>
+
+        <form id="postForm" novalidate>
+          <textarea id="postText" rows="3" placeholder="Ask a question or share advice..."></textarea>
+          <small class="error" id="postError"></small>
+          <button class="btn btn-primary" type="submit">Post (+15 XP)</button>
+        </form>
+        <p id="postMsg" class="muted-text"></p>
+
+        <div id="posts"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -41,5 +58,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/communities.js"></script>
 </body>
 </html>

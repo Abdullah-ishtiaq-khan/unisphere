@@ -619,3 +619,54 @@ a { text-decoration: none; color: inherit; }
 .group-card p { color: var(--muted); }
 .group-card .btn { align-self: flex-start; padding: 10px 22px; }
 .group-card .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#resourceForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#resourceForm input,
+#resourceForm select,
+#resourceForm textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text);
+}
+
+#resourceForm input:focus,
+#resourceForm select:focus,
+#resourceForm textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#resourceForm select option { color: #002941; }
+#resourceForm textarea { resize: vertical; }
+#resourceForm .btn { align-self: flex-start; }
+
+.filters { flex-wrap: wrap; }
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.star {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 0 2px;
+  transition: transform 0.15s;
+}
+
+.star.on { color: var(--accent); }
+.star:hover { transform: scale(1.25); }
+.stars .muted-text { margin-left: 8px; font-size: 0.9rem; }

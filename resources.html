@@ -33,13 +33,52 @@
       <p>Notes and study materials.</p>
     </section>
 
-    <!-- Page content goes here -->
+    <section class="content-wrap">
+      <form id="resourceForm" class="glass panel" novalidate>
+        <h2>Share a resource</h2>
+        <p class="muted-text">Share your own notes and summaries only, not copyrighted books or exam papers.</p>
+        <input type="text" id="resTitle" placeholder="Title (for example: Trees summary)">
+        <select id="resCourse">
+          <option value="">Choose a course...</option>
+          <option>Programming</option>
+          <option>Data Structures</option>
+          <option>Databases</option>
+          <option>Calculus</option>
+          <option>Physics</option>
+          <option>Artificial Intelligence</option>
+          <option>Web Programming</option>
+          <option>Statistics</option>
+          <option value="other">Other (write your own)</option>
+        </select>
+        <input type="text" id="otherResCourse" placeholder="Type your course name" hidden>
+        <select id="resType">
+          <option value="">Choose a type...</option>
+          <option>Notes</option>
+          <option>Summary</option>
+          <option>Practice questions</option>
+          <option>Website</option>
+        </select>
+        <textarea id="resDescription" rows="3" placeholder="What does this resource cover?"></textarea>
+        <small class="error" id="resError"></small>
+        <button class="btn btn-primary" type="submit">Share (+20 XP)</button>
+      </form>
+      <p id="resMsg" class="muted-text"></p>
+      <input type="text" id="resSearch" class="search-input" placeholder="Search by title, course or description...">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="Notes">Notes</button>
+        <button class="filter-btn" data-filter="Summary">Summaries</button>
+        <button class="filter-btn" data-filter="Practice questions">Practice</button>
+        <button class="filter-btn" data-filter="Website">Websites</button>
+        <button class="filter-btn" data-filter="Saved">Saved</button>
+      </div>
+      <div id="resourceList" class="group-grid"></div>
+    </section>
   </main>
-
   <footer class="footer">
     <p>&copy; 2026 UniSphere. Built by students, for students.</p>
   </footer>
-
   <script src="js/main.js"></script>
+  <script src="js/resources.js"></script>
 </body>
 </html>

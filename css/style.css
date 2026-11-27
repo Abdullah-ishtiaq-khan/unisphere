@@ -670,3 +670,92 @@ a { text-decoration: none; color: inherit; }
 .star.on { color: var(--accent); }
 .star:hover { transform: scale(1.25); }
 .stars .muted-text { margin-left: 8px; font-size: 0.9rem; }
+
+.center { text-align: center; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.step-number {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+.stat-box {
+  text-align: center;
+  padding: 26px 16px;
+  border-radius: 22px;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-box p { color: var(--muted); }
+
+.cta {
+  text-align: center;
+  padding: 44px 24px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.community-card,
+.group-card,
+.stat-box,
+.q-card,
+.post {
+  position: relative;
+  overflow: hidden;
+}
+
+.community-card,
+.group-card,
+.stat-box {
+  transition: transform 0.15s ease-out, border-color 0.25s;
+}
+
+.community-card::before,
+.group-card::before,
+.stat-box::before,
+.q-card::before,
+.post::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.3), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.community-card:hover::before,
+.group-card:hover::before,
+.stat-box:hover::before,
+.q-card:hover::before,
+.post:hover::before {
+  opacity: 1;
+}

@@ -100,19 +100,38 @@ if (toggle) {
 })();
 
 // ===== Card tilt and shine =====
+var shineItems = '.card, .community-card, .group-card, .stat-box, .q-card, .post';
+var tiltItems = '.card, .community-card, .group-card, .stat-box';
+
 if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-      const rotateX = (y / r.height - 0.5) * -10;
-      const rotateY = (x / r.width - 0.5) * 10;
-      card.style.transform =
-        `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+
+  document.addEventListener('mousemove', function (event) {
+    var item = event.target.closest(shineItems);
+    if (item === null) {
+      return;
+    }
+
+    var box = item.getBoundingClientRect();
+    var x = event.clientX - box.left;
+    var y = event.clientY - box.top;
+    item.style.setProperty('--mx', x + 'px');
+    item.style.setProperty('--my', y + 'px');
+
+    if (item.matches(tiltItems)) {
+      var rotateX = (y / box.height - 0.5) * -10;
+      var rotateY = (x / box.width - 0.5) * 10;
+      item.style.transform = 'perspective(800px) rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(-6px)';
+    }
+  });
+
+  document.addEventListener('mouseout', function (event) {
+    var item = event.target.closest(shineItems);
+    if (item === null) {
+      return;
+    }
+    if (item.contains(event.relatedTarget)) {
+      return;
+    }
+    item.style.transform = '';
   });
 }

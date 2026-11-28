@@ -4,13 +4,6 @@ A student-powered academic community website where university students ask senio
 
 **Live website:** https://abdullah-ishtiaq-khan.github.io/unisphere/
 
-## Course
-1501341 Web Programming, University of Sharjah, Fall 2026-2027
-
-## Team
-- [Member 1 name], [ID]
-- [Member 2 name], [ID]
-
 ## Problem
 New university students often don't know where to start, who to ask when they are stuck, or where to find good notes. Help is spread across WhatsApp groups and drives, so it is hard to find.
 

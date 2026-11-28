@@ -790,3 +790,57 @@ a { text-decoration: none; color: inherit; }
 }
 
 .navbar nav a { white-space: nowrap; }
+
+@media (max-width: 700px) {
+
+  body { overflow-x: hidden; }
+
+  .navbar {
+    position: static;
+    width: 94%;
+    margin-top: 10px;
+    padding: 14px 12px;
+    gap: 10px;
+  }
+
+  .navbar nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .navbar nav a {
+    padding: 6px 12px;
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    min-height: 60vh;
+    padding: 40px 5%;
+  }
+
+  .hero p { font-size: 1rem; }
+
+  .hero-buttons { flex-direction: column; width: 100%; }
+  .hero-buttons .btn { width: 100%; text-align: center; }
+
+  .page-title { padding: 40px 5% 24px; }
+
+  .form-card,
+  .panel { padding: 20px; }
+
+  .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+  .filter-btn { white-space: nowrap; }
+
+  .answer-form { flex-direction: column; }
+  .answer-form .btn { width: 100%; }
+
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .stat-number { font-size: 2rem; }
+
+  .media-box { padding: 12px; }
+
+  .btn,
+  .filter-btn,
+  .vote-btn { min-height: 44px; }
+}

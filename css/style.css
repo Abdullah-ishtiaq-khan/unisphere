@@ -788,3 +788,5 @@ a { text-decoration: none; color: inherit; }
   width: 100%;
   max-width: 520px;
 }
+
+.navbar nav a { white-space: nowrap; }
